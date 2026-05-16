@@ -1,0 +1,69 @@
+{
+  "dashboard": {
+    "title": "L4+L7 网络流量监控双轨面板",
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "HTTP 请求速率 (Requests/s)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "sum(rate(http_requests_total[1m])) by (endpoint)",
+            "legendFormat": "{{endpoint}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+      },
+      {
+        "title": "HTTP 请求延迟 (P99)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.99, sum(rate(http_request_duration_seconds_bucket[1m])) by (le, endpoint))",
+            "legendFormat": "{{endpoint}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+      },
+      {
+        "title": "TCP 活跃连接数",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "tcp_connections_active",
+            "legendFormat": "TCP connections"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+      },
+      {
+        "title": "HTTP 错误率 (5xx vs 4xx)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "sum(rate(http_errors_total{type='internal_error'}[1m])) by (endpoint)",
+            "legendFormat": "5xx - {{endpoint}}"
+          },
+          {
+            "expr": "sum(rate(http_errors_total{type='bad_request'}[1m])) by (endpoint)",
+            "legendFormat": "4xx - {{endpoint}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}
+      },
+      {
+        "title": "慢请求计数 (>200ms)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "sum(rate(slow_requests_total[1m])) by (endpoint)",
+            "legendFormat": "{{endpoint}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 16}
+      }
+    ],
+    "schemaVersion": 27,
+    "version": 1
+  }
+}
