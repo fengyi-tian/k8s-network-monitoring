@@ -30,6 +30,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
+      - ./alert.rules.yml:/etc/prometheus/alert.rules.yml
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
     restart: unless-stopped
     depends_on:
